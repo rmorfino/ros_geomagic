@@ -2,6 +2,8 @@
   <arg name="device_name" default="TouchDevice1"/>
   <arg name="prefix" default="Geomagic1"/>
   <param name="publish_rate" type="int" value="1000" />
+  <!-- prefisso globale letto da teleop/experiment_logger per trovare i topic breathing -->
+  <param name="/geomagic_prefix" type="str" value="$(arg prefix)" />
   <group ns="$(arg prefix)">
     <node name="device" pkg="geomagic_control" type="device_node" output="screen">
       <param name="device_name" type="str" value="$(arg device_name)"/>
